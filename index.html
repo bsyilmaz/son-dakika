@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Son Dakika"><meta name="theme-color" content="#5b3dcd"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Late Winner"><meta name="theme-color" content="#5b3dcd"><meta name="robots" content="noindex">
 <link rel="icon" href="simge180.png"><link rel="apple-touch-icon" href="simge180.png">
-<title>Son Dakika</title>
+<title>Late Winner</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#5b3dcd;position:fixed;inset:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #sahne{position:absolute;inset:0;margin:auto;width:100%;height:100%;overflow:hidden;background:#5b3dcd}
@@ -26,30 +26,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
 <body>
 <div id="sahne">
   <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <div id="yukle"><img src="logo.png" alt="Son Dakika"><div id="cubuk"><div id="dolu"></div></div><button id="hata" aria-label="Son Dakika"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#1c1230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
+  <div id="yukle"><img id="logo" alt="Late Winner"><div id="cubuk"><div id="dolu"></div></div><button id="hata" aria-label="Late Winner"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#1c1230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
 </div>
 <div id="dondur"><svg viewBox="0 0 60 100"><rect x="4" y="4" width="52" height="92" rx="10" fill="#fff7e6" stroke="#1c1230" stroke-width="6"/><circle cx="30" cy="84" r="4" fill="#1c1230"/><path d="M18 46l12-14 12 14M30 34v26" fill="none" stroke="#ff3b57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <script>
 (function(){
+  // oyunun adi dile gore degisir (oyundaki OyunAdi tablosuyla ayni)
+  var ADLAR={tr:"Son Dakika",az:"Son Dəqiqə",ar:"الدقيقة الأخيرة",ja:"劇的ゴール",ko:"극장골",zh:"补时绝杀"},dil=(navigator.language||"en").slice(0,2).toLowerCase(),ad=ADLAR[dil]||"Late Winner",resim=document.getElementById("logo");
+  resim.src=ADLAR[dil]?"logo_"+dil+".png":"logo.png";resim.alt=ad;document.title=ad;
   var tuval=document.getElementById("unity-canvas"),dolu=document.getElementById("dolu"),yukle=document.getElementById("yukle"),hata=document.getElementById("hata"),mobil=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   ["contextmenu","gesturestart","dblclick"].forEach(function(o){document.addEventListener(o,function(e){e.preventDefault()},{passive:false})});
   document.addEventListener("touchmove",function(e){if(e.target===tuval||e.touches.length>1)e.preventDefault()},{passive:false});
   function bozuldu(){document.getElementById("cubuk").style.display="none";hata.style.display="block";hata.onclick=function(){location.reload()}}
   var ayar={
     arguments:[],
-    dataUrl:"Build/f5bb124ab10334d123f9361c0c5602fc.data.unityweb",
-    frameworkUrl:"Build/4a34ad19f94c2d7cfe57b2389a950a27.framework.js.unityweb",
-    codeUrl:"Build/f9feadacb9d026f912775f8289e7ad75.wasm.unityweb",
+    dataUrl:"Build/f3990f57448bb9a80db85b100121e71b.data.unityweb",
+    frameworkUrl:"Build/864f510f17868590cd6c88517e184c0e.framework.js.unityweb",
+    codeUrl:"Build/6fe5363332dd47b2c0ce89cd49ba8469.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
-    companyName:"Son Dakika",
+    companyName:"DefaultCompany",
     productName:"Son Dakika",
     productVersion:"1.0",
     autoSyncPersistentDataPath:true,
     devicePixelRatio:Math.min(window.devicePixelRatio||1,mobil?2:2),
     showBanner:function(m,t){if(t==="error"){console.error(m);bozuldu()}else console.warn(m)}
   };
-  var y=document.createElement("script");y.src="Build/bdbbea629e7d01770051c87bedec287f.loader.js";
-  var PARCA=3,TOPLAM=46514998,pay=0;      // buyuk dosya bolunduyse DenemeSurumu buraya parca sayisini ve toplam boyu yazar
+  var y=document.createElement("script");y.src="Build/e3300ab278d79a348ca8657042d94e1b.loader.js";
+  var PARCA=6,TOPLAM=115359623,pay=0;      // buyuk dosya bolunduyse DenemeSurumu buraya parca sayisini ve toplam boyu yazar
   // parcalari indirir, telefonda saklar: ikinci acilista yeniden inmez
   async function parcalar(){
     if(!PARCA)return;pay=.75;var ad=ayar.dataUrl,inen=0,l=[],depo=null;
@@ -66,6 +69,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
     ayar.dataUrl=URL.createObjectURL(new Blob(l));ayar.cacheControl=function(u){return u.indexOf("blob:")===0?"no-store":"must-revalidate"};
   }
   y.onload=function(){parcalar().then(function(){return createUnityInstance(tuval,ayar,function(p){dolu.style.width=(3+97*(pay+(1-pay)*p))+"%"})}).then(function(){yukle.style.opacity=0;setTimeout(function(){yukle.remove()},400);tuval.focus()}).catch(function(e){console.error(e);bozuldu()})};
+  // kayit tarayicida durur: yer acmak icin silinmesin diye kalici yer istenir (Firefox bunu oyuncuya sordugu icin orada istenmez)
+  try{if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent))navigator.storage.persist().catch(function(){})}catch(e){}
   y.onerror=bozuldu;document.body.appendChild(y);
 })();
 </script>
