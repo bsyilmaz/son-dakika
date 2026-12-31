@@ -3,21 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Late Winner"><meta name="theme-color" content="#5b3dcd"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Late Winner"><meta name="theme-color" content="#17114a"><meta name="robots" content="noindex">
 <link rel="icon" href="simge180.png"><link rel="apple-touch-icon" href="simge180.png">
 <title>Late Winner</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#5b3dcd;position:fixed;inset:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#sahne{position:absolute;inset:0;margin:auto;width:100%;height:100%;overflow:hidden;background:#5b3dcd}
+html,body{margin:0;height:100%;overflow:hidden;background:#17114a;position:fixed;inset:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#sahne{position:absolute;inset:0;margin:auto;width:100%;height:100%;overflow:hidden;background:#17114a}
 @media (min-aspect-ratio:3/4){#sahne{width:calc(100vh * 9 / 16)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
-#yukle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s;background:radial-gradient(circle at 50% 42%,#6f50e6 0,#5b3dcd 45%,#46299f 100%)}
-#yukle img{width:74%;max-width:420px;animation:vur 1.1s ease-in-out infinite alternate}
-@keyframes vur{from{transform:scale(.97) rotate(-1deg)}to{transform:scale(1.03) rotate(1deg)}}
-#cubuk{width:66%;max-width:380px;height:26px;margin-top:9%;border:6px solid #1c1230;border-radius:14px;background:#2c1c58;overflow:hidden;transform:skewX(-8deg)}
-#dolu{height:100%;width:3%;background:linear-gradient(#ffd21f 0 58%,#ff9d00 58%);transition:width .25s}
-#hata{display:none;width:96px;height:96px;margin-top:9%;border:6px solid #1c1230;border-radius:50%;background:#ffd21f;cursor:pointer}
-#dondur{display:none;position:absolute;inset:0;background:#5b3dcd;align-items:center;justify-content:center;z-index:5}
+@font-face{font-family:Komik;font-weight:100 900;src:url(komik.woff) format("woff");font-display:block}
+#yukle{position:absolute;inset:0;overflow:hidden;background:#17114a;transition:opacity .22s;cursor:pointer}
+#kapak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 88%;opacity:0;transition:opacity .5s;transform-origin:42% 60%}
+@media (min-aspect-ratio:5/8) and (max-aspect-ratio:3/4){#kapak{object-position:40% 58%}}
+#kapak.var{opacity:1;animation:yaklas 14s cubic-bezier(.2,.6,.3,1) both}
+@keyframes yaklas{to{transform:scale(1.06)}}
+#logo{position:absolute;left:50%;top:7%;width:72%;max-width:420px;max-height:30%;object-fit:contain;transform:translateX(-50%);opacity:0}
+#logo.var{opacity:1;animation:in .55s cubic-bezier(.2,1.25,.35,1) both}
+@keyframes in{from{opacity:0;transform:translate(-50%,-26%) scale(1.12)}to{opacity:1;transform:translate(-50%,0)}}
+#alt{position:absolute;left:0;right:0;bottom:calc(3.4% + env(safe-area-inset-bottom));height:76px;font-synthesis:none;font:900 30px/1 Komik,"Arial Black",system-ui,sans-serif}
+#cubuk{position:absolute;left:11%;right:11%;top:50%;height:22px;margin-top:-11px;border:5px solid #150e33;border-radius:13px;background:#150e33;box-shadow:0 0 0 2px rgba(255,255,255,.16);transition:opacity .25s}
+#dolu{height:100%;width:3%;border-radius:8px;background:linear-gradient(#ffe25a 0 45%,#ffb800 45%);transition:width .25s}
+#yuzde{position:absolute;left:0;right:0;top:50%;margin-top:-6px;text-align:center;color:#fff;font-size:21px;text-shadow:-2px -2px 0 #150e33,2px -2px 0 #150e33,-2px 2px 0 #150e33,2px 2px 0 #150e33,0 4px 0 #150e33;transition:opacity .25s}
+#basla{position:absolute;left:50%;top:0;height:76px;min-width:62%;max-width:88%;padding:0 26px;white-space:nowrap;transform:translateX(-50%);border:5px solid #150e33;border-radius:18px 14px 20px 13px;background:linear-gradient(#ffe25a 0 47%,#ffc21a 47%);box-shadow:0 7px 0 #150e33,0 14px 26px rgba(0,0,0,.45);color:#150e33;font:inherit;cursor:pointer;opacity:0;visibility:hidden}
+.hazir #basla{visibility:visible;opacity:1;animation:cik .34s cubic-bezier(.2,1.5,.4,1) both}
+#basla:active,.basti #basla{box-shadow:0 2px 0 #150e33;margin-top:5px}
+@keyframes cik{from{opacity:0;transform:translate(-50%,30px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+.hazir #cubuk,.hazir #yuzde{opacity:0}
+@media (max-height:560px){#alt{bottom:4%}}
+@media (prefers-reduced-motion:reduce){#kapak.var,#logo.var,.hazir #basla{animation-duration:.01s}}
+#hata{display:none;position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:96px;border:6px solid #150e33;border-radius:50%;background:#ffd21f;cursor:pointer}
+#dondur{display:none;position:absolute;inset:0;background:#17114a;align-items:center;justify-content:center;z-index:5}
 @media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#dondur{display:flex}}
 #dondur svg{width:34vh;animation:don 2s ease-in-out infinite}
 @keyframes don{0%,25%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
@@ -26,23 +41,38 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
 <body>
 <div id="sahne">
   <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <div id="yukle"><img id="logo" alt="Late Winner"><div id="cubuk"><div id="dolu"></div></div><button id="hata" aria-label="Late Winner"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#1c1230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
+<div id="yukle"><img id="kapak" alt=""><img id="logo" alt="Late Winner"><div id="alt"><div id="cubuk"><div id="dolu"></div></div><div id="yuzde">0%</div><button id="basla"></button><button id="hata" aria-label="Late Winner"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#150e33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div></div>
 </div>
 <div id="dondur"><svg viewBox="0 0 60 100"><rect x="4" y="4" width="52" height="92" rx="10" fill="#fff7e6" stroke="#1c1230" stroke-width="6"/><circle cx="30" cy="84" r="4" fill="#1c1230"/><path d="M18 46l12-14 12 14M30 34v26" fill="none" stroke="#ff3b57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <script>
 (function(){
   // oyunun adi dile gore degisir (oyundaki OyunAdi tablosuyla ayni)
   var ADLAR={tr:"Son Dakika",az:"Son Dəqiqə",ar:"الدقيقة الأخيرة",ja:"劇的ゴール",ko:"극장골",zh:"补时绝杀"},dil=(navigator.language||"en").slice(0,2).toLowerCase(),ad=ADLAR[dil]||"Late Winner",resim=document.getElementById("logo");
-  resim.src=ADLAR[dil]?"logo_"+dil+".png":"logo.png";resim.alt=ad;document.title=ad;
+  kapak=document.getElementById("kapak"),basla=document.getElementById("basla");
+  function gel(){this.className="var"} resim.onload=gel;kapak.onload=gel;
+  kapak.src="kapak_"+(dil==="tr"||dil==="az"?"tr":"en")+".webp";resim.src="logo_"+(ADLAR[dil]?dil:"en")+".webp";resim.alt=ad;document.title=ad;
+  // ses kapisi: tarayici ilk dokunustan once ses calmaz. Oyunun actigi ses baglantilari burada tutulur, dokununca ve sayfaya donunce uyandirilir
+  var sesler=[],AC=window.AudioContext||window.webkitAudioContext;
+  if(AC){var Yeni=function(o){var c=o===undefined?new AC():new AC(o);sesler.push(c);return c};Yeni.prototype=AC.prototype;window.AudioContext=window.webkitAudioContext=Yeni}
+  function uyandir(){sesler.forEach(function(c){if(c.state!=="running"&&c.state!=="closed"){try{var p=c.resume();if(p&&p.catch)p.catch(function(){})}catch(e){}}})}
+  ["pointerdown","pointerup","touchend","click","keydown"].forEach(function(o){window.addEventListener(o,uyandir,{capture:true,passive:true})});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)uyandir()});window.addEventListener("pageshow",uyandir);
+  var BASLA={"tr":"DOKUN VE BAŞLA","az":"TOXUN VƏ BAŞLA","de":"TIPPEN UND LOS","en":"TAP TO START","es":"TOCA PARA EMPEZAR","fr":"TOUCHE POUR JOUER","id":"KETUK UNTUK MULAI","it":"TOCCA PER INIZIARE","ja":"タップしてスタート","ko":"터치해서 시작","nl":"TIK OM TE STARTEN","pl":"DOTKNIJ, BY ZACZĄĆ","pt":"TOQUE PARA COMEÇAR","ro":"ATINGE CA SĂ ÎNCEPI","ru":"НАЖМИ И ИГРАЙ","uk":"НАТИСНИ І ГРАЙ","ar":"اضغط للبدء","vi":"CHẠM ĐỂ BẮT ĐẦU","zh":"点击开始"};basla.textContent=BASLA[dil]||BASLA.en;
+  var oran=0;function doldur(p){oran=Math.max(oran,Math.min(1,p));dolu.style.width=(3+97*oran)+"%";document.getElementById("yuzde").textContent=Math.floor(oran*100)+"%"}
+  // oyun arkada hazirlanir, hazir() deyince dugme cikar; dokununca Bam Gum acilisi sesiyle baslar
+  var kapi=window.SDAcilis={basladi:false,acik:false,hazir:function(){if(kapi.acik)return;kapi.acik=true;doldur(1);sigdir();document.getElementById("alt").className="hazir"}};
+  function sigdir(){var y=30,en=document.getElementById("sahne").clientWidth*.88;basla.style.fontSize=y+"px";while(basla.scrollWidth>en-8&&y>15)basla.style.fontSize=(--y)+"px"}
+  function gir(){if(!kapi.acik||kapi.basladi)return;uyandir();document.getElementById("alt").className="hazir basti";kapi.basladi=true;yukle.style.opacity=0;setTimeout(function(){yukle.remove();tuval.focus()},260)}
+  document.getElementById("yukle").addEventListener("click",gir);window.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")gir()});
   var tuval=document.getElementById("unity-canvas"),dolu=document.getElementById("dolu"),yukle=document.getElementById("yukle"),hata=document.getElementById("hata"),mobil=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   ["contextmenu","gesturestart","dblclick"].forEach(function(o){document.addEventListener(o,function(e){e.preventDefault()},{passive:false})});
   document.addEventListener("touchmove",function(e){if(e.target===tuval||e.touches.length>1)e.preventDefault()},{passive:false});
-  function bozuldu(){document.getElementById("cubuk").style.display="none";hata.style.display="block";hata.onclick=function(){location.reload()}}
+  function bozuldu(){document.getElementById("cubuk").style.display=document.getElementById("yuzde").style.display="none";hata.style.display="block";hata.onclick=function(){location.reload()}}
   var ayar={
     arguments:[],
-    dataUrl:"Build/0b9ae2c62d2760a303f8200879e8b99a.data.unityweb",
-    frameworkUrl:"Build/ce5927deab78775bcd0af1f00278235a.framework.js.unityweb",
-    codeUrl:"Build/246690f06048f3d69549dfe84356c583.wasm.unityweb",
+    dataUrl:"Build/a098caf6d67b9ea42e206546f85ef838.data.unityweb",
+    frameworkUrl:"Build/dd3ec4aaab0a01e8ca6b3390992401e3.framework.js.unityweb",
+    codeUrl:"Build/37d150a68301174304df629e0e86447d.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     companyName:"DefaultCompany",
     productName:"Son Dakika",
@@ -51,8 +81,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
     devicePixelRatio:Math.min(window.devicePixelRatio||1,mobil?2:2),
     showBanner:function(m,t){if(t==="error"){console.error(m);bozuldu()}else console.warn(m)}
   };
-  var y=document.createElement("script");y.src="Build/aeb93dd4fb80acfb15f1f4bf812cc9eb.loader.js";
-  var PARCA=7,TOPLAM=127384613,pay=0;      // buyuk dosya bolunduyse DenemeSurumu buraya parca sayisini ve toplam boyu yazar
+  var y=document.createElement("script");y.src="Build/bf0f99b2f4aa6c49955ac984d6180bb0.loader.js";
+  var PARCA=6,TOPLAM=125246154,pay=0;      // buyuk dosya bolunduyse DenemeSurumu buraya parca sayisini ve toplam boyu yazar
   // parcalari indirir, telefonda saklar: ikinci acilista yeniden inmez
   async function parcalar(){
     if(!PARCA)return;pay=.75;var ad=ayar.dataUrl,inen=0,l=[],depo=null;
@@ -61,14 +91,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
       var u=ad+"."+i,c=null;try{c=depo&&await depo.match(u)}catch(e){}
       if(c){var b=await c.blob();inen+=b.size;l.push(b)}
       else{
-        var dene=0,r=null;for(;;){try{r=await fetch(u);if(!r.ok)throw new Error(r.status);var ok=r.body.getReader(),q=[],bas=inen;for(;;){var o=await ok.read();if(o.done)break;q.push(o.value);inen+=o.value.length;dolu.style.width=(3+97*pay*inen/TOPLAM)+"%"}break}catch(e){inen=bas===undefined?inen:bas;if(++dene>3)throw e;await new Promise(function(z){setTimeout(z,1500*dene)})}}
+        var dene=0,r=null;for(;;){try{r=await fetch(u);if(!r.ok)throw new Error(r.status);var ok=r.body.getReader(),q=[],bas=inen;for(;;){var o=await ok.read();if(o.done)break;q.push(o.value);inen+=o.value.length;doldur(.92*pay*inen/TOPLAM)}break}catch(e){inen=bas===undefined?inen:bas;if(++dene>3)throw e;await new Promise(function(z){setTimeout(z,1500*dene)})}}
         var y2=new Blob(q);l.push(y2);try{if(depo)await depo.put(u,new Response(y2))}catch(e){}
       }
-      dolu.style.width=(3+97*pay*inen/TOPLAM)+"%";
+      doldur(.92*pay*inen/TOPLAM);
     }
     ayar.dataUrl=URL.createObjectURL(new Blob(l));ayar.cacheControl=function(u){return u.indexOf("blob:")===0?"no-store":"must-revalidate"};
   }
-  y.onload=function(){parcalar().then(function(){return createUnityInstance(tuval,ayar,function(p){dolu.style.width=(3+97*(pay+(1-pay)*p))+"%"})}).then(function(){yukle.style.opacity=0;setTimeout(function(){yukle.remove()},400);tuval.focus()}).catch(function(e){console.error(e);bozuldu()})};
+  y.onload=function(){parcalar().then(function(){return createUnityInstance(tuval,ayar,function(p){doldur(.92*(pay+(1-pay)*p))})}).then(function(){var n=0,s=setInterval(function(){if(kapi.acik||++n>160){clearInterval(s);kapi.hazir()}else doldur(.92+.07*(1-Math.exp(-n/20)))},125)}).catch(function(e){console.error(e);bozuldu()})};
   // kayit tarayicida durur: yer acmak icin silinmesin diye kalici yer istenir (Firefox bunu oyuncuya sordugu icin orada istenmez)
   try{if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent))navigator.storage.persist().catch(function(){})}catch(e){}
   y.onerror=bozuldu;document.body.appendChild(y);
