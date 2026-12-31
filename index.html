@@ -11,11 +11,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5b3dcd;position:fixed
 #sahne{position:absolute;inset:0;margin:auto;width:100%;height:100%;overflow:hidden;background:#5b3dcd}
 @media (min-aspect-ratio:3/4){#sahne{width:calc(100vh * 9 / 16)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
-#yukle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s;background:repeating-conic-gradient(from 0deg at 50% 42%,#6a4be0 0 10deg,#5b3dcd 10deg 20deg)}
+#yukle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s;background:radial-gradient(circle at 50% 42%,#6f50e6 0,#5b3dcd 45%,#46299f 100%)}
 #yukle img{width:74%;max-width:420px;animation:vur 1.1s ease-in-out infinite alternate}
 @keyframes vur{from{transform:scale(.97) rotate(-1deg)}to{transform:scale(1.03) rotate(1deg)}}
 #cubuk{width:66%;max-width:380px;height:26px;margin-top:9%;border:6px solid #1c1230;border-radius:14px;background:#2c1c58;overflow:hidden;transform:skewX(-8deg)}
-#dolu{height:100%;width:3%;background:radial-gradient(circle,#ff9d00 22%,transparent 24%) 0 0/10px 10px,#ffd21f;transition:width .25s}
+#dolu{height:100%;width:3%;background:linear-gradient(#ffd21f 0 58%,#ff9d00 58%);transition:width .25s}
 #hata{display:none;width:96px;height:96px;margin-top:9%;border:6px solid #1c1230;border-radius:50%;background:#ffd21f;cursor:pointer}
 #dondur{display:none;position:absolute;inset:0;background:#5b3dcd;align-items:center;justify-content:center;z-index:5}
 @media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#dondur{display:flex}}
@@ -40,9 +40,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
   function bozuldu(){document.getElementById("cubuk").style.display="none";hata.style.display="block";hata.onclick=function(){location.reload()}}
   var ayar={
     arguments:[],
-    dataUrl:"Build/cb62645ea260535512a50744dea29e47.data.unityweb",
-    frameworkUrl:"Build/6d291c32f7ab188e43ca96c875e72a7c.framework.js.unityweb",
-    codeUrl:"Build/acbc5f0256e9af51697cd4a64a315d5b.wasm.unityweb",
+    dataUrl:"Build/a14b1c63d091da62f8e250fa94ca3c59.data.unityweb",
+    frameworkUrl:"Build/4b8a0ed54c1085fd0856fe000ed36784.framework.js.unityweb",
+    codeUrl:"Build/d4c05eb8ac618e533a947ecc4ac89f74.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     companyName:"DefaultCompany",
     productName:"Son Dakika",
@@ -51,8 +51,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:no
     devicePixelRatio:Math.min(window.devicePixelRatio||1,mobil?2:2),
     showBanner:function(m,t){if(t==="error"){console.error(m);bozuldu()}else console.warn(m)}
   };
-  var y=document.createElement("script");y.src="Build/fed8f2ad5ca5c3cac1ea8dba20ed84e9.loader.js";
-  var PARCA=6,TOPLAM=116212199,pay=0;      // buyuk dosya bolunduyse DenemeSurumu buraya parca sayisini ve toplam boyu yazar
+  var y=document.createElement("script");y.src="Build/948f6cc998c075323653c9436c5761fe.loader.js";
+  var PARCA=6,TOPLAM=121437558,pay=0;      // buyuk dosya bolunduyse DenemeSurumu buraya parca sayisini ve toplam boyu yazar
   // parcalari indirir, telefonda saklar: ikinci acilista yeniden inmez
   async function parcalar(){
     if(!PARCA)return;pay=.75;var ad=ayar.dataUrl,inen=0,l=[],depo=null;
