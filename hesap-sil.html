@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hesabını ve verini silme: Son Dakika</title>
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src https://son-dakika-meydan.bamgumgames.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light dark;--zemin:#fffaf0;--kagit:#fff;--yazi:#1c1230;--soluk:#5a5070;--cizgi:#1c1230;--mor:#4b2fb8;--sari:#ffd43a}
 @media(prefers-color-scheme:dark){:root{--zemin:#171126;--kagit:#221a37;--yazi:#f4f0ff;--soluk:#bdb3d6;--cizgi:#6d5fa0;--mor:#b9a6ff}}
 *{box-sizing:border-box}body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
 header{background:#6a4be0;color:#fff;border-bottom:4px solid #1c1230}header div,main,footer{max-width:720px;margin:0 auto;padding:14px 18px}header div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 header b{font-size:20px;margin-right:auto}header a{color:#fff;display:inline-block;padding:8px 0}main{padding-bottom:32px}h1{font-size:30px;line-height:1.2;margin:18px 0 12px}h2{font-size:21px;line-height:1.3;margin:34px 0 8px;padding-left:12px;border-left:6px solid var(--sari)}
 p{margin:10px 0}ul,ol{padding-left:22px;margin:10px 0}li{margin:7px 0}a{color:var(--mor)}mark{background:#ffe36b;color:#1c1230;padding:0 3px;border-radius:3px}
+.bekle{border:3px dashed #d99a00;border-radius:10px;padding:2px 14px;margin:14px 0}
 .tablo{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;background:var(--kagit)}th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--sari);color:#1c1230}
+#silme-kutusu{background:var(--kagit);border:3px solid var(--cizgi);border-radius:16px;padding:6px 16px 14px;margin:14px 0}.kb{font-weight:800;font-size:19px;outline:none}
+.dg{font:inherit;font-weight:800;display:block;width:100%;min-height:50px;margin:12px 0;padding:10px 16px;border:3px solid #1c1230;border-radius:12px;background:#fff;color:#1c1230;cursor:pointer}.dg.ana{background:#ffd43a}.dg.kir{background:#c81e3a;color:#fff}.dg:focus-visible,#silme-kutusu input:focus-visible{outline:3px solid var(--mor);outline-offset:2px}
+#silme-kutusu label{font-weight:800;display:block;margin-top:18px}#silme-kutusu input{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:2px;width:100%;min-height:50px;padding:8px 12px;margin-top:6px;border:3px solid #1c1230;border-radius:12px;background:#fff;color:#1c1230;text-transform:uppercase}
+.kucuk{font-size:15px;color:var(--soluk)}.hata{border-left:6px solid #c81e3a;padding-left:12px;font-weight:700}.uyari{font-weight:700}.gg{min-height:44px;display:flex;justify-content:center;margin:14px 0;color-scheme:light}
 footer{border-top:2px solid var(--cizgi);color:var(--soluk);font-size:15px}@media print{header{background:none;color:#000}}</style>
 </head>
 <body>
@@ -22,7 +28,19 @@ footer{border-top:2px solid var(--cizgi);color:var(--soluk);font-size:15px}@medi
 <p><b>Deneme sürümü.</b> Oyun henüz mağazalarda değil, bu sayfa web ve Android deneme sürümünü anlatır. Deneme sürümünde satın alma gerçek para çekmez; tarayıcıdaki sürümde reklam yoktur. Metin, mağaza sürümünden önce gözden geçirilip güncellenecek.</p>
 <p><b>Oyun:</b> Son Dakika / Son Dəqiqə / Late Winner<br>
 <b>Geliştirici:</b> Bamgum Games (Bam Güm), Türkiye</p>
-<p>Bu sayfa, oyundaki online hesabını ve bize gönderdiğin verileri nasıl sildireceğini anlatır. İki yol var: oyunun içindeki düğme ya da e-posta.</p>
+<p>Bu sayfa, oyundaki hesabını ve bize gönderdiğin verileri nasıl sildireceğini anlatır.</p>
+<ul>
+<li><a href="#b0"><b>Oyun olmadan, buradan sil</b></a></li>
+<li><a href="#b1">Online hesabını sil</a> (kullanıcı adı, arkadaşlar)</li>
+<li><a href="#b1b">Bulut kaydını ve Google bağlantını sil</a></li>
+<li><a href="#b2">Gönderdiğin oyun kayıtlarını sil</a></li>
+</ul>
+<h2 id="b0">Oyun olmadan, buradan sil</h2>
+<p>Kaydını <b>Google ile bağladıysan</b> ya da elinde geçerli bir <b>taşıma kodu</b> varsa hesabını hemen silebilirsin. Önce ne silineceğini görürsün, sonra ayrıca onaylarsın. Oyunu kurman gerekmez.</p>
+<div id="silme-kutusu" aria-live="polite">
+<p>Silme düğmesi burada açılır. Açılmadıysa tarayıcın betikleri engelliyordur: başka bir tarayıcı dene ya da <a href="#e-posta">e-postayla iste</a>.</p>
+</div>
+<p>Google düğmesine basana kadar bu sayfa Google'a bağlanmaz. Google'ın gönderdiği bilgiden yalnız numaranı, hesabını bulmak için kullanırız; e-postanı ve adını kaydetmeyiz.</p>
 <h2 id="b1">1. Online hesabını sil</h2>
 <p><b>Oyunun içinden, en hızlısı:</b></p>
 <ol>
@@ -31,25 +49,32 @@ footer{border-top:2px solid var(--cizgi);color:var(--soluk);font-size:15px}@medi
 <li><b>Online hesabı sil</b> satırında <b>SİL</b>'e bas.</li>
 </ol>
 <p>İnternet varsa hesabın hemen silinir. Yoksa istek saklanır ve bağlanınca silinir.</p>
-<p id="e-posta"><b>E-postayla (oyunu sildiysen):</b> <a href="mailto:bayramselimyilmaz@gmail.com">bayramselimyilmaz@gmail.com</a> adresine, konu satırına "Hesap silme" yazarak kullanıcı adını ve biliyorsan altı harfli arkadaş kodunu yaz. Hesabın senin olduğunu anlamak için bir soru sorabiliriz. En geç 30 gün içinde sileriz ve haber veririz. Oyunu yeniden kurman gerekmez.</p>
-<p><b>Ne silinir?</b> Kullanıcı adın, arkadaş kodun, arkadaşların, isteklerin, engellediklerin, karakterinin görünüşü, son giriş zamanın ve seninle ilgili şikâyet kayıtları.<br>
-<b>Ne kalır?</b> Kariyerin yalnız telefonundadır, bu işlemden etkilenmez. Bir yıl hiç girilmeyen hesaplar kendiliğinden silinir. Kuralları bozduğu için kapattığımız hesabın numarası ve kodu, geri açılmasın diye en çok bir yıl kalır. Sildiğin bilgi, sunucunun geri alma yedeğinden en çok 30 gün içinde çıkar.</p>
+<p id="e-posta"><b>E-postayla (oyunu sildiysen):</b> <a href="mailto:bayramselimyilmaz@gmail.com">bayramselimyilmaz@gmail.com</a> adresine, konu satırına "Hesap silme" yazarak kullanıcı adını ve altı harfli arkadaş kodunu yaz; kodunu bilmiyorsan en son ne zaman oynadığını ve yaklaşık kaç arkadaşın olduğunu yaz. Başkası senin hesabını sildiremesin diye 21 gün bekleriz: bu sürede hesaba giren olursa istek iptal olur, kimse girmezse hesap ve ona bağlı bulut kaydı en geç 30 gün içinde silinir, sana da haber veririz. Oyunu yeniden kurman gerekmez. Şifre, Google şifresi ya da kimlik belgesi istemeyiz.</p>
+<p><b>Ne silinir?</b> Kullanıcı adın, arkadaş kodun, arkadaşların, isteklerin, engellediklerin, karakterinin görünüşü, eşleştirme puanın, son giriş zamanın ve seninle ilgili şikâyet kayıtları.<br>
+<b>Ne kalır?</b> Kariyerin telefonunda kalır. Bulut kaydın varsa o da kalır, onu aşağıdaki gibi ayrıca sil. Bir yıl hiç girilmeyen hesaplar kendiliğinden silinir. Kuralları bozduğu için kapattığımız hesabın numarası ve kodu, geri açılmasın diye en çok bir yıl kalır. Kendi sildiğin hesabın rastgele numarası da, telefonda kalan anahtar hesabı geri getirmesin diye, adın olmadan en çok bir yıl durur. Sildiğin bilgi, sunucunun geri alma yedeğinden en çok 30 gün içinde çıkar.</p>
 <h2 id="b1b">Bulut kaydını ve Google bağlantını sil</h2>
-<p>Ayarlar &gt; Hesap ve gizlilik &gt; Kaydını taşı &gt; <b>Buluttan sil</b>. Buluttaki kaydın, Google bağlantın, online adın ve arkadaş listen hemen silinir; telefondaki kaydın kalır. Oyunu sildiysen yeniden aç, "Daha önce oynadım" ile Google'dan gir ve oradan sil. Adını ve e-postanı saklamadığımız için e-postayla gelen isteği Google hesabınla eşleştiremeyiz. Hiç girilmeyen kayıt iki yılda kendiliğinden silinir.</p>
+<p>Bulut kaydın, yalnız "Kaydını taşı" ekranında Google ile bağlandıysan ya da kod aldıysan vardır.</p>
+<p><b>Oyun telefonundaysa:</b> Ayarlar &gt; <b>Hesap ve gizlilik</b> &gt; <b>Kaydını taşı</b> &gt; <b>Buluttan sil</b>.</p>
+<p><b>Oyunu sildiysen:</b> telefona yeniden kurman gerekmez. Yukarıdaki <a href="#b0">silme kutusunda</a> aynı Google hesabıyla gir ve onayla.</p>
+<p><b>Google'a bağlamadıysan</b> (yalnız kod aldıysan) ve oyun artık sende değilse: taşıma kodu yalnız 10 dakika yaşar, bu yüzden eski kod işe yaramaz. Online oynadıysan yukarıdaki gibi <a href="#e-posta">e-postayla iste</a>; online hesabına bağlı bulut kaydı da silinir. Online'a hiç girmediysen kaydı adınla bulamayız; iki yıl girilmeyince kendiliğinden silinir.</p>
+<p><b>Ne silinir?</b> Buluttaki kaydın ve eski kopyaları, Google bağlantın, online adın, arkadaş listen ve telefonlarının anahtarları hemen silinir.<br>
+<b>Ne kalır?</b> Telefondaki kaydın kalır. Sonra online'ı kendin yeniden açarsan yeni ve boş bir online hesap açılır. Sildiğin bilgi, sunucunun geri alma yedeğinden en çok 30 gün içinde çıkar. İki yıl hiç girilmeyen bulut kaydı kendiliğinden silinir.</p>
+<p>Google'a verdiğin izni Google hesabından da kaldırabilirsin: <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a></p>
 <h2 id="b2">2. Gönderdiğin oyun kayıtlarını sil</h2>
-<p>Oyunda <b>Ayarlar &gt; Oyun kaydını sil</b>. Telefondaki ve sunucudaki kayıtlar silinir. Bu kayıtlarda adın olmadığı için e-postayla bulamayabiliriz; oyunu silmeden önce bu düğmeyi kullan. Hiçbir şey yapmazsan ayrıntılı kayıtlar yaklaşık 45 günde, kurulum numaran son bağlantından 90 gün sonra silinir.</p>
+<p>Oyunda <b>Ayarlar &gt; Oyun kaydını sil</b>. Telefondaki ve sunucudaki kayıtlar silinir. Bu kayıtlar hesabına bağlı değildir ve adını içermez; yalnız telefondaki rastgele kurulum numarasıyla bulunur. Bu yüzden <b>yukarıdaki silme kutusu ve e-posta bunları silmez</b>; oyunu kaldırmadan önce bu düğmeyi kullan. Oyunu çoktan kaldırdıysan hangi kaydın senin olduğunu biz de bulamayız. Hiçbir şey yapmazsan ayrıntılı kayıtlar yaklaşık 45 günde, kurulum numaran son bağlantından 90 gün sonra silinir.</p>
 <h2 id="b3">3. Satın almaların ve Pass</h2>
 <p>Hesabını ya da oyunu silmek <b>Pass aboneliğini bitirmez</b>. Önce iptal et:</p>
 <ul>
 <li>Android: Google Play &gt; Ödemeler ve abonelikler &gt; Abonelikler</li>
 <li>iPhone: Ayarlar &gt; adın &gt; Abonelikler</li>
 </ul>
-<p>Satın alma parçasının (Unity) tuttuğu kaydın silinmesi için bize yaz, isteğini iletiriz. Kendi sunucumuzda satın alma kaydı tutmuyoruz. Google ve Apple'ın kayıtları onların kurallarına bağlıdır.</p>
+<p>Satın alma parçasının (Unity) tuttuğu kaydın silinmesi için bize yaz, isteğini iletiriz. Kendi sunucumuzda ayrı bir satın alma kaydı tutmuyoruz. Bulut kaydın varsa satın aldıklarının listesi onun içindedir ve onunla silinir. Google ve Apple'ın kayıtları onların kurallarına bağlıdır.</p>
 <h2 id="b3a">Reklamlar</h2>
 <p>Reklamları Google gösterir; reklamla ilgili veriler bizde değil Google'dadır. Reklam kimliğini telefonunun reklam ayarlarından sıfırlar ya da silersin. Avrupa'daysan verdiğin izni oyunda Ayarlar &gt; Hesap ve gizlilik &gt; Reklam izinleri ile değiştirirsin.</p>
 <h2 id="b4">4. Soruların için</h2>
 <p><a href="mailto:bayramselimyilmaz@gmail.com">bayramselimyilmaz@gmail.com</a> · <a href="gizlilik.html">Gizlilik Politikası</a></p>
 </main>
 <footer>Bamgum Games (Bam Güm) · Son Dakika / Son Dəqiqə / Late Winner</footer>
+<script src="sil.js"></script>
 </body>
 </html>

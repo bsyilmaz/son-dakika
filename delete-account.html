@@ -5,24 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delete your account and data: Late Winner</title>
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src https://son-dakika-meydan.bamgumgames.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light dark;--zemin:#fffaf0;--kagit:#fff;--yazi:#1c1230;--soluk:#5a5070;--cizgi:#1c1230;--mor:#4b2fb8;--sari:#ffd43a}
 @media(prefers-color-scheme:dark){:root{--zemin:#171126;--kagit:#221a37;--yazi:#f4f0ff;--soluk:#bdb3d6;--cizgi:#6d5fa0;--mor:#b9a6ff}}
 *{box-sizing:border-box}body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
 header{background:#6a4be0;color:#fff;border-bottom:4px solid #1c1230}header div,main,footer{max-width:720px;margin:0 auto;padding:14px 18px}header div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 header b{font-size:20px;margin-right:auto}header a{color:#fff;display:inline-block;padding:8px 0}main{padding-bottom:32px}h1{font-size:30px;line-height:1.2;margin:18px 0 12px}h2{font-size:21px;line-height:1.3;margin:34px 0 8px;padding-left:12px;border-left:6px solid var(--sari)}
 p{margin:10px 0}ul,ol{padding-left:22px;margin:10px 0}li{margin:7px 0}a{color:var(--mor)}mark{background:#ffe36b;color:#1c1230;padding:0 3px;border-radius:3px}
+.bekle{border:3px dashed #d99a00;border-radius:10px;padding:2px 14px;margin:14px 0}
 .tablo{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;background:var(--kagit)}th,td{border:1px solid var(--cizgi);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--sari);color:#1c1230}
+#silme-kutusu{background:var(--kagit);border:3px solid var(--cizgi);border-radius:16px;padding:6px 16px 14px;margin:14px 0}.kb{font-weight:800;font-size:19px;outline:none}
+.dg{font:inherit;font-weight:800;display:block;width:100%;min-height:50px;margin:12px 0;padding:10px 16px;border:3px solid #1c1230;border-radius:12px;background:#fff;color:#1c1230;cursor:pointer}.dg.ana{background:#ffd43a}.dg.kir{background:#c81e3a;color:#fff}.dg:focus-visible,#silme-kutusu input:focus-visible{outline:3px solid var(--mor);outline-offset:2px}
+#silme-kutusu label{font-weight:800;display:block;margin-top:18px}#silme-kutusu input{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:2px;width:100%;min-height:50px;padding:8px 12px;margin-top:6px;border:3px solid #1c1230;border-radius:12px;background:#fff;color:#1c1230;text-transform:uppercase}
+.kucuk{font-size:15px;color:var(--soluk)}.hata{border-left:6px solid #c81e3a;padding-left:12px;font-weight:700}.uyari{font-weight:700}.gg{min-height:44px;display:flex;justify-content:center;margin:14px 0;color-scheme:light}
 footer{border-top:2px solid var(--cizgi);color:var(--soluk);font-size:15px}@media print{header{background:none;color:#000}}</style>
 </head>
 <body>
 <header><div><b>Late Winner</b><a href="privacy.html">Privacy</a><a href="delete-account.html" aria-current=page>Deletion</a><a href="hesap-sil.html" lang="tr" hreflang="tr">Türkçe</a></div></header>
 <main>
 <h1>Delete your account and data</h1>
-<p><b>Trial version.</b> The game is not in the stores yet; this page covers the web and Android trial versions. Purchases in the trial do not take real money, and the browser version shows no ads. The text will be reviewed and updated before the store release.</p>
+<p><b>Trial version.</b> The game is not in the stores yet; this page describes the web and Android trial versions. Purchases in the trial do not charge real money, and the browser version has no ads. The text will be reviewed and updated before the store release.</p>
 <p><b>Game:</b> Late Winner / Son Dakika / Son Dəqiqə<br>
 <b>Developer:</b> Bamgum Games (Bam Güm), Türkiye</p>
-<p>This page explains how to delete your online account in the game and the data you sent us. There are two ways: the button in the game, or email.</p>
+<p>This page explains how to delete your account in the game and the data you sent us.</p>
+<ul>
+<li><a href="#b0"><b>Delete here, without the game</b></a></li>
+<li><a href="#b1">Delete your online account</a> (username, friends)</li>
+<li><a href="#b1b">Delete your cloud save and Google link</a></li>
+<li><a href="#b2">Delete the gameplay logs you sent</a></li>
+</ul>
+<h2 id="b0">Delete here, without the game</h2>
+<p>If you <b>linked your save with Google</b> or have a valid <b>transfer code</b>, you can delete your account now. You first see what will be deleted, then confirm separately. You do not need to install the game.</p>
+<div id="silme-kutusu" aria-live="polite">
+<p>The delete button opens here. If it did not, your browser is blocking scripts: try another browser or <a href="#email">ask by email</a>.</p>
+</div>
+<p>This page does not connect to Google until you press the Google button. From what Google sends we use only your number, to find your account; we do not save your email or name.</p>
 <h2 id="b1">1. Delete your online account</h2>
 <p><b>In the game, the fastest way:</b></p>
 <ol>
@@ -31,25 +49,32 @@ footer{border-top:2px solid var(--cizgi);color:var(--soluk);font-size:15px}@medi
 <li>On <b>Delete online account</b>, tap <b>DELETE</b>.</li>
 </ol>
 <p>If you are online, the account is deleted at once. If not, the request is kept and carried out when you connect.</p>
-<p id="email"><b>By email (if you no longer have the game):</b> write to <a href="mailto:bayramselimyilmaz@gmail.com">bayramselimyilmaz@gmail.com</a> with the subject "Delete account" and your username and, if you know it, your six-letter friend code. We may ask a question to make sure the account is yours. We delete it and tell you within 30 days. You do not need to install the game again.</p>
-<p><b>What is deleted?</b> Your username, friend code, friends, requests, blocked players, character look, time of last visit and reports about you.<br>
-<b>What stays?</b> Your career is only on your phone and is not affected. Accounts not used for one year are deleted automatically. The number and code of an account we closed for breaking the rules are kept for at most one year so that it is not reopened. Data you delete leaves the server's recovery backup within 30 days at most.</p>
+<p id="email"><b>By email (if you no longer have the game):</b> write to <a href="mailto:bayramselimyilmaz@gmail.com">bayramselimyilmaz@gmail.com</a> with the subject "Delete account" and your username and six-letter friend code; if you do not know the code, tell us when you last played and about how many friends you had. So that nobody else can have your account deleted, we wait 21 days: if anyone enters the account in that time, the request is cancelled; if nobody does, the account and the cloud save linked to it are deleted within 30 days at most, and we tell you. You do not need to install the game again. We never ask for a password, your Google password or an ID document.</p>
+<p><b>What is deleted?</b> Your username, friend code, friends, requests, blocked players, character look, matchmaking rating, time of last visit and reports about you.<br>
+<b>What stays?</b> Your career stays on your phone. If you have a cloud save, it stays too; delete it separately as described below. Accounts not used for one year are deleted automatically. The number and code of an account we closed for breaking the rules are kept for at most one year so that it is not reopened. The random number of an account you deleted yourself is also kept, without your name, for at most one year, so that a key left on a phone does not bring the account back. Data you delete leaves the server's recovery backup within 30 days at most.</p>
 <h2 id="b1b">Delete your cloud save and Google link</h2>
-<p>Settings &gt; Account and privacy &gt; Move your save &gt; <b>Delete from cloud</b>. Your cloud save, Google link, online name and friends list are deleted at once; the save on your phone stays. If you removed the game, open it again, choose "I've played before", sign in with Google and delete it there. Because we do not keep your name or e-mail, we cannot match an e-mail request to your Google account. A save nobody opens is deleted after two years.</p>
+<p>You have a cloud save only if you linked with Google or got a code on the "Move your save" screen.</p>
+<p><b>If the game is on your phone:</b> Settings &gt; <b>Account and privacy</b> &gt; <b>Move your save</b> &gt; <b>Delete from cloud</b>.</p>
+<p><b>If you deleted the game:</b> you do not need to install it on your phone again. Sign in with the same Google account in the <a href="#b0">box above</a> and confirm.</p>
+<p><b>If you did not link with Google</b> (you only got a code) and you no longer have the game: a transfer code lives for only 10 minutes, so an old code does not work. If you played online, <a href="#email">ask by email</a> as above; the cloud save linked to your online account is deleted too. If you never entered online play, we cannot find the save by your name; it is deleted automatically when nobody visits it for two years.</p>
+<p><b>What is deleted?</b> The save in the cloud and its older copies, your Google link, online name, friends list and the keys of your phones are deleted at once.<br>
+<b>What stays?</b> The save on your phone stays. If you switch online play on again yourself later, a new, empty online account is opened. Data you delete leaves the server's recovery backup within 30 days at most. A cloud save that nobody visits for two years is deleted automatically.</p>
+<p>You can also remove the permission you gave in your Google account: <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a></p>
 <h2 id="b2">2. Delete the gameplay logs you sent</h2>
-<p>In the game: <b>Settings &gt; Delete gameplay log</b>. This removes the logs from the phone and from the server. They do not contain your name, so we may be unable to find them by email; use this button before you delete the game. If you do nothing, detailed logs are deleted after about 45 days and your installation number 90 days after your last connection.</p>
+<p>In the game: <b>Settings &gt; Delete gameplay log</b>. This removes the logs from the phone and from the server. These logs are not linked to your account and do not contain your name; they can only be found by the random installation number on the phone. So <b>the delete box above and email do not delete them</b>; use this button before you remove the game. If you have already removed it, we cannot tell which logs are yours either. If you do nothing, detailed logs are deleted after about 45 days and your installation number 90 days after your last connection.</p>
 <h2 id="b3">3. Purchases and the Pass</h2>
 <p>Deleting your account or the game <b>does not end a Pass subscription</b>. Cancel it first:</p>
 <ul>
 <li>Android: Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions</li>
 <li>iPhone: Settings &gt; your name &gt; Subscriptions</li>
 </ul>
-<p>To have the record kept by the purchase component (Unity) deleted, write to us and we will pass your request on. We keep no purchase records on our own server. Google's and Apple's records follow their own rules.</p>
+<p>To have the record kept by the purchase component (Unity) deleted, write to us and we will pass your request on. We keep no separate purchase records on our own server. If you have a cloud save, the list of your purchases is inside it and is deleted with it. Google's and Apple's records follow their own rules.</p>
 <h2 id="b3a">Ads</h2>
 <p>Ads are shown by Google; ad-related data is held by Google, not by us. You can reset or delete the advertising ID in your phone's ad settings. In Europe you can change your consent in the game: Settings &gt; Account and privacy &gt; Ad choices.</p>
 <h2 id="b4">4. Questions</h2>
 <p><a href="mailto:bayramselimyilmaz@gmail.com">bayramselimyilmaz@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></p>
 </main>
 <footer>Bamgum Games (Bam Güm) · Son Dakika / Son Dəqiqə / Late Winner</footer>
+<script src="sil.js"></script>
 </body>
 </html>

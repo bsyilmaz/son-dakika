@@ -1,0 +1,43 @@
+// Silme sayfasinin tek betigi. Iki adim: once kim oldugun ve ne silinecegi (/sil/bak), sonra ayri bir onay (/sil/onay).
+// Hicbir sey saklanmaz: cerez yok, tarayici deposu yok. Google'in betigi yalniz oyuncu dugmeye basinca yuklenir; jeton yalniz bizim sunucuya gider.
+(function () {
+  "use strict";
+  var SUNUCU = "https://son-dakika-meydan.bamgumgames.workers.dev/hesap", ISTEMCI = "85335914097-5kraejs3p9d71nt7ju4rcre749oaa8j5.apps.googleusercontent.com";
+  var TR = document.documentElement.lang === "tr", kutu = document.getElementById("silme-kutusu"); if (!kutu || !window.fetch || !window.crypto || !crypto.subtle || top !== self) return;
+  var Y = TR ? {
+    giris: "Hesabını nasıl bağlamıştın?", google: "Google ile gir ve sil", gac: "Aynı Google hesabını seç. Bu adımda hiçbir şey silinmez.", kod: "Taşıma kodum var", kodac: "Oyunda Kaydını taşı > KOD AL ile alınan 8 harflik kod. 10 dakika geçerlidir, bir kez kullanılır.", devam: "DEVAM", vazgec: "VAZGEÇ", bekle: "Bakılıyor...", siliniyor: "Siliniyor...",
+    bulundu: "Hesabın bulundu. Silinecekler:", bulut: "Bulut kaydın ve eski kopyaları", bos: "Bulut hesabın (içinde kayıt yok)", mac: "maç", sezon: "sezon", altin: "altın", elmas: "elmas", bag: "Google bağlantın", online: "Online adın", ark: "Arkadaş listen", kisi: "kişi",
+    uyari: "Bu geri alınmaz. Oyunu telefonundan sildiysen kariyerin ve buluttaki eşyaların da geri gelmez. Pass aboneliğin varsa onu mağazadan ayrıca iptal et.", sil: "KALICI OLARAK SİL",
+    bitti: "Silindi.", bitti2: "Bulut kaydın, Google bağlantın ve bunlara bağlı online hesabın sunucumuzdan silindi. Yeniden istek göndermen gerekmez. Oyun bir telefonda hâlâ kuruluysa oradaki kayıt durur; onu oyunu kaldırarak silersin.", zaten: "Silinecek bir hesap kalmadı: daha önce silinmiş.", vaz: "Vazgeçtin, hiçbir şey silinmedi.", bas: "BAŞA DÖN",
+    h: { google: "Google girişi doğrulanamadı. Yeniden dene.", yok: "Bu Google hesabına bağlı bir kayıt yok. Hiçbir şey silinmedi, yeni hesap da açılmadı.", kod: "Kod yanlış, süresi dolmuş ya da daha önce kullanılmış.", yavas: "Çok denedin. 10 dakika sonra yeniden dene.", bilet: "Onay süresi doldu. Baştan başla.", net: "Sunucuya ulaşılamadı. İnternetini kontrol edip yeniden dene.", betik: "Google'ın giriş düğmesi açılamadı; tarayıcın engelliyor olabilir. Başka bir tarayıcı dene ya da aşağıdaki gibi e-posta yaz.", diger: "Şu an olmadı. Biraz sonra yeniden dene ya da e-posta yaz." }
+  } : {
+    giris: "How did you link your account?", google: "Sign in with Google and delete", gac: "Choose the same Google account. Nothing is deleted in this step.", kod: "I have a transfer code", kodac: "The 8-character code from Move your save > GET CODE in the game. It is valid for 10 minutes and works once.", devam: "CONTINUE", vazgec: "CANCEL", bekle: "Checking...", siliniyor: "Deleting...",
+    bulundu: "We found your account. This will be deleted:", bulut: "Your cloud save and its older copies", bos: "Your cloud account (no save in it)", mac: "matches", sezon: "season", altin: "coins", elmas: "gems", bag: "Your Google link", online: "Your online name", ark: "Your friends list", kisi: "people",
+    uyari: "This cannot be undone. If you removed the game from your phone, your career and the items in the cloud will not come back either. If you have a Pass subscription, cancel it separately in the store.", sil: "DELETE PERMANENTLY",
+    bitti: "Deleted.", bitti2: "Your cloud save, your Google link and the online account linked to them were deleted from our server. You do not need to send another request. If the game is still installed on a phone, the save there stays; remove the game to delete it.", zaten: "There is no account left to delete: it was already deleted.", vaz: "Cancelled. Nothing was deleted.", bas: "START AGAIN",
+    h: { google: "The Google sign-in could not be verified. Try again.", yok: "No save is linked to this Google account. Nothing was deleted and no new account was created.", kod: "The code is wrong, expired or already used.", yavas: "Too many tries. Try again in 10 minutes.", bilet: "The confirmation timed out. Start again.", net: "We could not reach the server. Check your connection and try again.", betik: "Google's sign-in button could not be opened; your browser may be blocking it. Try another browser or email us as described below.", diger: "That did not work. Try again a little later or email us." }
+  };
+  function el(t, y, s) { var e = document.createElement(t); if (y != null) e.textContent = y; if (s) e.className = s; return e; }
+  function dugme(y, s, f) { var b = el("button", y, "dg " + s); b.type = "button"; b.onclick = f; return b; }
+  var sira = 0;
+  function ciz(baslik, l) { sira++; var b = el("p", baslik, "kb"); b.tabIndex = -1; kutu.replaceChildren.apply(kutu, [b].concat(l)); b.focus({ preventScroll: true }); return sira; }
+  function haber(neden) { return el("p", Y.h[neden] || Y.h.diger, "hata"); }
+  function iste(yol, g) { return fetch(SUNUCU + yol, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(g), credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" }).then(function (r) { return r.json().then(function (d) { return r.ok ? d : { hata: d && d.hata || "diger" }; }, function () { return { hata: "diger" }; }); }, function () { return { hata: "net" }; }); }
+  function bas(neden, metin) {
+    var l = []; if (neden) l.push(haber(neden)); if (metin) l.push(el("p", metin)); l.push(dugme(Y.google, "ana", googleAc)); var f = el("form"), e = el("label", Y.kod), i = el("input"), a = el("p", Y.kodac, "kucuk"); i.id = "tasima-kodu"; e.htmlFor = i.id; i.autocomplete = "off"; i.spellcheck = false; i.maxLength = 12; i.setAttribute("autocapitalize", "characters"); a.id = "kod-not"; i.setAttribute("aria-describedby", a.id); var d = dugme(Y.devam, "", null); d.type = "submit"; f.append(e, i, d, a);
+    f.onsubmit = function (o) { o.preventDefault(); var k = i.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (k.length !== 8) { bas("kod"); return; } bak({ kod: k }); }; l.push(f); ciz(Y.giris, l);
+  }
+  function bak(g) { var no = ciz(Y.bekle, []); iste("/sil/bak", g).then(function (d) { if (no !== sira) return; if (d.hata || !d.silme) bas(d.hata || "diger"); else onay(d); }); }
+  function onay(d, neden) {
+    var u = el("ul"), n = TR ? "tr" : "en", b = d.son && d.son.bilgi || {}, x = []; ["sezon", "mac", "altin", "elmas"].forEach(function (k) { if (b[k] > 0) x.push(k === "sezon" ? (TR ? b[k] + ". " + Y.sezon : Y.sezon + " " + b[k]) : b[k].toLocaleString(n) + " " + Y[k]); });
+    u.append(el("li", (d.son ? Y.bulut : Y.bos) + (x.length ? ": " + x.join(", ") : ""))); if (d.google) u.append(el("li", Y.bag)); if (d.online) u.append(el("li", Y.online + ": " + d.online.ad), el("li", Y.ark + ": " + d.online.ark + " " + Y.kisi));
+    var l = [u, el("p", Y.uyari, "uyari")]; if (neden) l.push(haber(neden)); l.push(dugme(Y.sil, "kir", function () { var no = ciz(Y.siliniyor, []); iste("/sil/onay", { silme: d.silme }).then(function (c) { if (no !== sira) return; if (c.hata === "bilet") bas("bilet"); else if (c.hata || !c.ok) onay(d, c.hata || "diger"); else ciz(Y.bitti, [el("p", c.zaten ? Y.zaten : Y.bitti2)]); }); }), dugme(Y.vazgec, "", function () { bas(null, Y.vaz); })); ciz(Y.bulundu, l);
+  }
+  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function googleAc() {
+    var n = hex(crypto.getRandomValues(new Uint8Array(32)).buffer), yer = el("div", null, "gg"), no = ciz(Y.google, [el("p", Y.gac), yer, dugme(Y.vazgec, "", function () { bas(null, Y.vaz); })]), sure = setTimeout(function () { if (no === sira && !yer.firstChild) bas("betik"); }, 15000);
+    function kur() { crypto.subtle.digest("SHA-256", new TextEncoder().encode(n)).then(function (o) { if (no !== sira) return; try { google.accounts.id.initialize({ client_id: ISTEMCI, nonce: hex(o), auto_select: false, callback: function (c) { if (no !== sira) return; if (c && c.credential) bak({ jeton: c.credential, n: n }); else bas("google"); } }); google.accounts.id.renderButton(yer, { type: "standard", theme: "outline", size: "large", text: "continue_with", locale: TR ? "tr" : "en" }); } catch (e) { bas("betik"); } }); }
+    if (window.google && google.accounts && google.accounts.id) { kur(); return; } var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = kur; s.onerror = function () { clearTimeout(sure); s.remove(); if (no === sira) bas("betik"); }; document.head.appendChild(s);
+  }
+  bas();
+})();
